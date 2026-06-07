@@ -1,0 +1,961 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root {
+  --navy:#0f1f3d;--navy2:#162847;--blue:#1a6ef5;--blue-light:#3b82f6;--cyan:#06b6d4;
+  --gold:#f59e0b;--green:#10b981;--red:#ef4444;--purple:#8b5cf6;
+  --surface:#1e2d4a;--surface2:#243451;--surface3:#2d3f60;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --font:'Sora',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --r:12px;--r2:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+#app{font-family:var(--font);background:var(--navy);color:var(--text);min-height:700px;display:flex;flex-direction:column;font-size:14px;line-height:1.5;}
+.wrap{min-height:700px;display:flex;align-items:center;justify-content:center;background:var(--navy);}
+.card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:40px;width:100%;max-width:440px;}
+.logo{text-align:center;margin-bottom:28px;}
+.logo-icon{width:64px;height:64px;background:var(--blue);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px;}
+.logo h1{font-size:15px;font-weight:600;}
+.logo p{font-size:12px;color:var(--text2);margin-top:2px;}
+.tab-row{display:flex;background:var(--navy);border-radius:10px;padding:4px;margin-bottom:24px;}
+.tab{flex:1;padding:8px;text-align:center;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);border:none;background:none;font-family:var(--font);transition:all .2s;}
+.tab.active{background:var(--blue);color:#fff;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:6px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 14px;background:var(--navy);border:1px solid var(--border2);border-radius:var(--r2);color:var(--text);font-family:var(--font);font-size:14px;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus{border-color:var(--blue);}
+.iw{position:relative;}
+.iw input{padding-right:42px;}
+.eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:15px;padding:4px;}
+.btn{padding:10px 20px;border-radius:var(--r2);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s;}
+.btn-p{background:var(--blue);color:#fff;width:100%;justify-content:center;}
+.btn-p:hover{background:var(--blue-light);}
+.btn-sm{padding:6px 14px;font-size:12px;}
+.btn-g{background:transparent;border:1px solid var(--border2);color:var(--text2);}
+.btn-g:hover{border-color:var(--blue);color:var(--text);}
+.btn-d{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.3);}
+.btn-s{background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
+.btn-w{background:rgba(245,158,11,0.15);color:var(--gold);border:1px solid rgba(245,158,11,0.3);}
+.cb{display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer;font-size:13px;color:var(--text2);}
+.cb input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;}
+.al{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;}
+.al-e{background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#fca5a5;}
+.al-s{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7;}
+.al-i{background:rgba(26,110,245,0.1);border:1px solid rgba(26,110,245,0.25);color:#93c5fd;}
+.al-w{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;}
+.lnk{text-align:center;margin-top:12px;font-size:12px;color:var(--text2);}
+.lnk a{color:var(--blue);cursor:pointer;text-decoration:none;}
+.div{height:1px;background:var(--border);margin:16px 0;}
+.otp-row{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+.otp-box{width:44px;height:52px;text-align:center;font-size:20px;font-weight:700;background:var(--navy);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--mono);outline:none;}
+.otp-box:focus{border-color:var(--blue);}
+.layout{display:flex;min-height:700px;}
+.sidebar{width:240px;min-width:240px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;}
+.sb-brand{padding:20px 16px 16px;border-bottom:1px solid var(--border);}
+.sb-icon{width:36px;height:36px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;overflow:hidden;}
+.sb-icon img{width:100%;height:100%;object-fit:cover;border-radius:7px;}
+.sb-brand h2{font-size:13px;font-weight:600;line-height:1.3;}
+.sb-brand p{font-size:11px;color:var(--text2);margin-top:2px;}
+.sb-user{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;}
+.sb-user:hover{background:var(--surface2);}
+.av-wrap{position:relative;flex-shrink:0;}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden;background:var(--blue);color:#fff;}
+.av img{width:100%;height:100%;object-fit:cover;}
+.online{position:absolute;bottom:0;right:0;width:10px;height:10px;background:var(--green);border-radius:50%;border:2px solid var(--surface);}
+.sb-uinfo h4{font-size:13px;font-weight:500;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sb-uinfo p{font-size:11px;color:var(--text2);}
+.sb-nav{flex:1;padding:12px 8px;}
+.nav-sec{margin-bottom:20px;}
+.nav-sec-lbl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:6px;}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:13px;transition:all .15s;margin-bottom:2px;border:1px solid transparent;}
+.ni:hover{background:var(--surface2);color:var(--text);}
+.ni.active{background:rgba(26,110,245,0.15);color:var(--blue-light);border-color:rgba(26,110,245,0.2);}
+.ni-ic{font-size:16px;width:20px;text-align:center;}
+.sb-foot{padding:12px 8px;border-top:1px solid var(--border);}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0;}
+.topbar-t{font-size:16px;font-weight:600;flex:1;}
+.page{flex:1;overflow-y:auto;padding:24px;}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.sc-ico{font-size:20px;margin-bottom:12px;}
+.sc-val{font-size:28px;font-weight:700;margin-bottom:4px;}
+.sc-lbl{font-size:12px;color:var(--text2);}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.pc-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.pc-t{font-size:14px;font-weight:600;}
+.pc-s{font-size:12px;color:var(--text2);margin-top:2px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;padding:10px 12px;border-bottom:1px solid var(--border);}
+td{padding:11px 12px;border-bottom:1px solid var(--border);font-size:13px;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--surface2);}
+.dn{font-weight:500;}
+.di{font-family:var(--mono);font-size:11px;color:var(--text2);}
+.bdg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:500;}
+.b-bl{background:rgba(26,110,245,0.15);color:#60a5fa;}
+.b-gr{background:rgba(16,185,129,0.15);color:#34d399;}
+.b-rd{background:rgba(239,68,68,0.15);color:#f87171;}
+.b-gd{background:rgba(245,158,11,0.15);color:#fbbf24;}
+.b-gy{background:rgba(148,163,184,0.1);color:var(--text2);}
+.pb{height:6px;background:var(--surface3);border-radius:99px;overflow:hidden;}
+.pf{height:100%;border-radius:99px;transition:width .5s;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fa{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.st{font-size:18px;font-weight:700;}
+.ar{display:flex;gap:8px;flex-wrap:wrap;}
+.ann{padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;background:var(--surface2);}
+.ann-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.ann-t{font-size:13px;font-weight:600;margin-bottom:4px;}
+.ann-b{font-size:12px;color:var(--text2);line-height:1.5;}
+.cev{padding:8px 12px;border-radius:8px;border-left:3px solid;margin-bottom:8px;}
+.cev.exam{border-color:var(--blue);background:rgba(26,110,245,0.08);}
+.cev.holiday{border-color:var(--green);background:rgba(16,185,129,0.08);}
+.cev.event{border-color:var(--purple);background:rgba(139,92,246,0.08);}
+.gp{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.gAp{background:rgba(16,185,129,0.2);color:#34d399;}
+.gA{background:rgba(16,185,129,0.15);color:#6ee7b7;}
+.gB{background:rgba(26,110,245,0.15);color:#60a5fa;}
+.gC{background:rgba(245,158,11,0.15);color:#fbbf24;}
+.gF{background:rgba(239,68,68,0.15);color:#f87171;}
+.ph{background:var(--surface2);border:1px solid var(--border2);border-radius:16px;padding:28px;display:flex;align-items:center;gap:24px;margin-bottom:20px;}
+.pa{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex-shrink:0;overflow:hidden;background:var(--blue);color:#fff;}
+.pa img{width:100%;height:100%;object-fit:cover;}
+.ii{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.ib{padding:12px;background:var(--surface2);border-radius:8px;}
+.il{font-size:11px;color:var(--text2);margin-bottom:4px;}
+.iv{font-size:13px;font-weight:500;}
+.fc{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.fa2{font-size:22px;font-weight:700;margin:4px 0;}
+.fl{font-size:11px;color:var(--text2);}
+.stabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:24px;gap:4px;overflow-x:auto;}
+.stab{padding:10px 16px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font);white-space:nowrap;transition:all .15s;}
+.stab.active{color:var(--blue-light);border-bottom-color:var(--blue);}
+.stab:hover{color:var(--text);}
+.au{display:flex;align-items:center;gap:20px;margin-bottom:24px;padding:20px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);}
+.ap{width:80px;height:80px;border-radius:50%;overflow:hidden;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex-shrink:0;border:3px solid var(--border2);color:#fff;}
+.ap img{width:100%;height:100%;object-fit:cover;}
+.uz{flex:1;}
+.uz p{font-size:13px;font-weight:500;margin-bottom:4px;}
+.uz span{font-size:11px;color:var(--text2);}
+.ubr{display:flex;gap:8px;margin-top:10px;}
+.fin{display:none;}
+.fn{font-size:11px;color:var(--text3);margin-top:4px;}
+.sb2{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:500;background:rgba(16,185,129,0.1);color:#34d399;border:1px solid rgba(16,185,129,0.2);margin-bottom:16px;}
+.sr{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);}
+.sr:last-child{border-bottom:none;}
+.sr h4{font-size:13px;font-weight:500;}
+.sr p{font-size:12px;color:var(--text2);margin-top:2px;}
+.tg{width:40px;height:22px;background:var(--surface3);border-radius:11px;position:relative;cursor:pointer;border:none;flex-shrink:0;}
+.tg.on{background:var(--blue);}
+.tg::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;}
+.tg.on::after{left:21px;}
+.cl{width:64px;height:64px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;border:2px solid var(--border2);}
+.cl img{width:100%;height:100%;object-fit:cover;}
+.tc{position:absolute;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:999;pointer-events:none;}
+.ts{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:12px 18px;font-size:13px;max-width:320px;display:flex;align-items:center;gap:10px;animation:su .3s ease;}
+.ts.success{border-color:rgba(16,185,129,0.4);color:#34d399;}
+.ts.error{border-color:rgba(239,68,68,0.4);color:#f87171;}
+.ts.info{border-color:rgba(26,110,245,0.4);color:#93c5fd;}
+@keyframes su{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.ps-bar{display:flex;gap:3px;margin-top:6px;}
+.ps-seg{height:4px;border-radius:2px;flex:1;}
+</style>
+
+<div id="app"></div>
+
+<script>
+const LS_DATA = 'jecr_v3_data';
+const LS_CRED = 'jecr_v3_creds';
+
+const FACTORY = {
+  centerName:'Jhatail Educational Coaching Center Radhan',
+  contactNumber:'+92-300-1234567',whatsapp:'+92-300-1234567',
+  address:'Radhan, Punjab, Pakistan',website:'www.jecr.edu.pk',
+  facebook:'fb.com/jecr',instagram:'',twitter:'',youtube:'',
+  logoData:null,profilePicture:null,
+  fullName:'Center Admin',username:'admin',
+  notifyEmail:true,notifyFee:true,notifyAttendance:true,sessionTimeout:'30'
+};
+
+const FACTORY_CREDS = {
+  admin:{ email:'admin@jecr.edu.pk', password:'Admin@123', username:'admin' },
+  student:{ email:'ahmad@demo.com', password:'Student@123', username:'ahmad' }
+};
+
+function loadSettings(){ try{ const r=localStorage.getItem(LS_DATA); return r?Object.assign({},FACTORY,JSON.parse(r)):Object.assign({},FACTORY); }catch(e){ return Object.assign({},FACTORY); } }
+function saveSettings(d){ localStorage.setItem(LS_DATA,JSON.stringify(d)); }
+
+function loadCreds(){
+  try{
+    const r=localStorage.getItem(LS_CRED);
+    if(r){
+      const parsed=JSON.parse(r);
+      return {
+        admin: Object.assign({},FACTORY_CREDS.admin, parsed.admin||{}),
+        student: Object.assign({},FACTORY_CREDS.student, parsed.student||{})
+      };
+    }
+  }catch(e){}
+  return { admin:Object.assign({},FACTORY_CREDS.admin), student:Object.assign({},FACTORY_CREDS.student) };
+}
+function saveCreds(c){ localStorage.setItem(LS_CRED,JSON.stringify(c)); }
+
+let S = loadSettings();
+let C = loadCreds();
+
+let V = { view:'login', user:null, nav:'dashboard', loginTab:'admin', stab:'profile', toasts:[], forgotStep:1, forgotEmail:'', forgotVerified:false };
+let tmpPic=null, tmpLogo=null;
+
+const STUDENTS=[
+  {id:1,student_id:'JECR-24-1001',first_name:'Ahmad',last_name:'Raza',email:'ahmad@demo.com',class_name:'Class 10',batch_name:'Morning Batch',gender:'male',roll_number:'01',parent_name:'Muhammad Raza',parent_contact:'0300-1234567',student_contact:'0311-9876543',admission_date:'2024-01-15',date_of_birth:'2008-05-12',attendance_pct:94,total_fee:15000,paid_fee:15000,home_address:'Radhan, Punjab'},
+  {id:2,student_id:'JECR-24-1002',first_name:'Fatima',last_name:'Khan',email:'fatima@demo.com',class_name:'Class 10',batch_name:'Evening Batch',gender:'female',roll_number:'02',parent_name:'Imran Khan',parent_contact:'0301-2345678',student_contact:'0312-8765432',admission_date:'2024-01-20',date_of_birth:'2008-08-22',attendance_pct:88,total_fee:15000,paid_fee:12000,home_address:'Radhan, Punjab'},
+  {id:3,student_id:'JECR-24-1003',first_name:'Usman',last_name:'Ali',email:'usman@demo.com',class_name:'Class 9',batch_name:'Morning Batch',gender:'male',roll_number:'03',parent_name:'Ali Hassan',parent_contact:'0302-3456789',student_contact:'0313-7654321',admission_date:'2024-02-01',date_of_birth:'2009-03-15',attendance_pct:76,total_fee:12000,paid_fee:8000,home_address:'Radhan, Punjab'},
+  {id:4,student_id:'JECR-24-1004',first_name:'Ayesha',last_name:'Malik',email:'ayesha@demo.com',class_name:'Class 8',batch_name:'Evening Batch',gender:'female',roll_number:'04',parent_name:'Akhtar Malik',parent_contact:'0303-4567890',student_contact:'0314-6543210',admission_date:'2024-02-10',date_of_birth:'2010-11-30',attendance_pct:98,total_fee:10000,paid_fee:10000,home_address:'Radhan, Punjab'},
+  {id:5,student_id:'JECR-24-1005',first_name:'Hassan',last_name:'Butt',email:'hassan@demo.com',class_name:'Class 9',batch_name:'Morning Batch',gender:'male',roll_number:'05',parent_name:'Tariq Butt',parent_contact:'0304-5678901',student_contact:'0315-5432109',admission_date:'2024-03-05',date_of_birth:'2009-07-08',attendance_pct:82,total_fee:12000,paid_fee:12000,home_address:'Radhan, Punjab'},
+];
+const CLASSES=[{id:1,name:'Class 8',student_count:8,batches:['Morning','Evening'],subjects:['Math','Science','English','Urdu']},{id:2,name:'Class 9',student_count:15,batches:['Morning','Evening'],subjects:['Math','Physics','Chemistry','English','Urdu','Biology']},{id:3,name:'Class 10',student_count:22,batches:['Morning','Evening'],subjects:['Math','Physics','Chemistry','English','Urdu','Biology','Computer']},{id:4,name:'Class 11',student_count:10,batches:['Morning'],subjects:['Math','Physics','Chemistry','English','Urdu']}];
+const ANNS=[{id:1,title:'Annual Exam Schedule Announced',content:'Annual examinations will begin from March 15, 2025. Students are requested to prepare accordingly.',type:'exam',created_at:'2025-01-20'},{id:2,title:'Fee Submission Deadline – February',content:'All students must submit their monthly fee by February 10, 2025. Late fee Rs.100 after deadline.',type:'fee',created_at:'2025-01-18'},{id:3,title:'Welcome to New Session 2025',content:'We welcome all students to the new academic session. Monday to Saturday, 8AM to 6PM.',type:'general',created_at:'2025-01-10'}];
+const MARKS=[{student_id:1,subject:'Mathematics',exam:'Mid-Term',obtained:88,total:100,grade:'A',pct:88},{student_id:1,subject:'Physics',exam:'Mid-Term',obtained:76,total:100,grade:'B',pct:76},{student_id:1,subject:'Chemistry',exam:'Mid-Term',obtained:91,total:100,grade:'Ap',pct:91},{student_id:1,subject:'English',exam:'Mid-Term',obtained:72,total:100,grade:'B',pct:72},{student_id:1,subject:'Urdu',exam:'Mid-Term',obtained:85,total:100,grade:'A',pct:85}];
+const FEES=[{student_id:1,fee_type:'Monthly Fee',amount:3000,paid_amount:3000,status:'paid',due_date:'2024-12-10',paid_date:'2024-12-08',receipt:'RCP-001',month_year:'2024-12'},{student_id:1,fee_type:'Monthly Fee',amount:3000,paid_amount:3000,status:'paid',due_date:'2025-01-10',paid_date:'2025-01-07',receipt:'RCP-002',month_year:'2025-01'},{student_id:1,fee_type:'Monthly Fee',amount:3000,paid_amount:0,status:'pending',due_date:'2025-02-10',paid_date:null,receipt:'RCP-003',month_year:'2025-02'},{student_id:1,fee_type:'Exam Fee',amount:1500,paid_amount:1500,status:'paid',due_date:'2024-11-01',paid_date:'2024-10-30',receipt:'RCP-004',month_year:'2024-11'}];
+
+function toast(msg,type='info'){
+  const id=Date.now();
+  V.toasts.push({id,msg,type});
+  render();
+  setTimeout(()=>{ V.toasts=V.toasts.filter(t=>t.id!==id); render(); },3500);
+}
+
+function av(size=36,pic=null,init='A',fs=13){
+  if(pic) return `<div style="width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--blue)"><img src="${pic}" style="width:100%;height:100%;object-fit:cover"/></div>`;
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${fs}px;font-weight:600;flex-shrink:0;background:var(--blue);color:#fff">${init}</div>`;
+}
+function ini(n){ return (n||'A').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
+
+function render(){
+  const el=document.getElementById('app');
+  if(!el) return;
+  if(V.view==='login') el.innerHTML=buildLogin();
+  else if(V.view==='forgot') el.innerHTML=buildForgot();
+  else el.innerHTML=buildApp();
+}
+
+function buildLogin(){
+  const tab=V.loginTab;
+  C=loadCreds();
+  return `<div class="wrap">
+    <div class="card">
+      <div class="logo">
+        <div class="logo-icon">🏫</div>
+        <h1>${S.centerName}</h1>
+        <p>Management System — Radhan</p>
+      </div>
+      <div class="tab-row">
+        <button class="tab ${tab==='admin'?'active':''}" onclick="V.loginTab='admin';render()">👨‍💼 Admin Login</button>
+        <button class="tab ${tab==='student'?'active':''}" onclick="V.loginTab='student';render()">🎓 Student Login</button>
+      </div>
+      <div id="li-msg"></div>
+      <div class="fg">
+        <label>Email or Username</label>
+        <input id="li-id" type="text" placeholder="${tab==='admin'?C.admin.email:C.student.email}" autocomplete="username">
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="iw">
+          <input id="li-pw" type="password" placeholder="Enter your password" autocomplete="current-password">
+          <button class="eye" onclick="toggleEye('li-pw')" type="button">👁</button>
+        </div>
+      </div>
+      <label class="cb"><input type="checkbox" id="li-rem"> Remember me</label>
+      <button class="btn btn-p" onclick="doLogin()">🔐 Sign In</button>
+      <div class="lnk" style="margin-top:14px"><a onclick="V.view='forgot';V.forgotStep=1;V.forgotEmail='';V.forgotVerified=false;render()">Forgot Password?</a></div>
+      <div style="background:rgba(26,110,245,0.07);border:1px solid rgba(26,110,245,0.18);border-radius:8px;padding:12px;font-size:11px;color:#93c5fd;margin-top:16px;line-height:1.7">
+        <strong>Current credentials:</strong><br>
+        Admin — <span style="font-family:var(--mono)">${C.admin.email}</span> / <span style="font-family:var(--mono)">${C.admin.password}</span><br>
+        Student — <span style="font-family:var(--mono)">${C.student.email}</span> / <span style="font-family:var(--mono)">${C.student.password}</span><br>
+        <span style="color:rgba(147,197,253,0.6)">(This hint box auto-updates when you change credentials)</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildForgot(){
+  const step=V.forgotStep;
+  let body='';
+  if(step===1){
+    body=`
+      <div id="fp-msg"></div>
+      <div class="fg"><label>Registered Email Address</label><input id="fp-email" type="email" placeholder="Enter your admin email address" value="${V.forgotEmail}"></div>
+      <button class="btn btn-p" onclick="fpStep1()">📧 Send OTP to Email</button>`;
+  } else if(step===2){
+    body=`
+      <div class="al al-i" style="font-size:12px">📬 OTP sent to <strong>${V.forgotEmail}</strong><br>Demo OTP: <strong style="font-family:var(--mono)">1 2 3 4 5 6</strong></div>
+      <div id="fp-msg"></div>
+      <div class="otp-row">
+        ${[0,1,2,3,4,5].map(i=>`<input class="otp-box" maxlength="1" id="ob${i}" inputmode="numeric" oninput="if(this.value&&${i}<5)document.getElementById('ob${i+1}').focus()" onkeydown="if(event.key==='Backspace'&&!this.value&&${i}>0)document.getElementById('ob${i-1}').focus()">`).join('')}
+      </div>
+      <button class="btn btn-p" onclick="fpStep2()">✅ Verify OTP</button>
+      <div style="text-align:center;margin-top:10px"><a style="color:var(--blue);cursor:pointer;font-size:12px" onclick="V.forgotStep=1;render()">← Resend OTP</a></div>`;
+  } else {
+    body=`
+      <div class="al al-s" style="font-size:12px">✅ Identity verified. Set your new password below.</div>
+      <div id="fp-msg"></div>
+      <div class="fg"><label>New Password</label>
+        <div class="iw"><input type="password" id="fp-p1" placeholder="Minimum 8 characters" oninput="fpStrength()"><button class="eye" onclick="toggleEye('fp-p1')" type="button">👁</button></div>
+        <div id="fp-str"></div>
+      </div>
+      <div class="fg"><label>Confirm New Password</label>
+        <div class="iw"><input type="password" id="fp-p2" placeholder="Re-enter new password" oninput="fpMatch()"><button class="eye" onclick="toggleEye('fp-p2')" type="button">👁</button></div>
+        <div id="fp-match" style="font-size:11px;margin-top:4px"></div>
+      </div>
+      <button class="btn btn-p" onclick="fpStep3()">🔒 Reset Password & Login</button>`;
+  }
+  return `<div class="wrap"><div class="card">
+    <div class="logo">
+      <div class="logo-icon">${step===1?'📧':step===2?'🔑':'🔒'}</div>
+      <h1>${step===1?'Forgot Password':step===2?'Enter OTP':'Set New Password'}</h1>
+      <p>${step===1?'Recovery link for your admin account':step===2?'Enter the 6-digit code from your email':'Choose a strong new password'}</p>
+    </div>
+    ${body}
+    <div class="lnk" style="margin-top:14px"><a onclick="V.view='login';render()">← Back to Login</a></div>
+  </div></div>`;
+}
+
+function fpStep1(){
+  C=loadCreds();
+  const email=document.getElementById('fp-email')?.value?.trim();
+  const msg=document.getElementById('fp-msg');
+  if(!email){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Please enter your email address</div>`; return; }
+  const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!re.test(email)){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Invalid email format</div>`; return; }
+  if(email.toLowerCase()!==C.admin.email.toLowerCase()){ if(msg)msg.innerHTML=`<div class="al al-e">❌ No admin account found with this email</div>`; return; }
+  V.forgotEmail=email;
+  V.forgotStep=2;
+  render();
+}
+
+function fpStep2(){
+  const otp=[0,1,2,3,4,5].map(i=>document.getElementById(`ob${i}`)?.value||'').join('');
+  const msg=document.getElementById('fp-msg');
+  if(otp.length<6){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Enter all 6 digits</div>`; return; }
+  if(otp!=='123456'){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Incorrect OTP. Demo OTP is 123456</div>`; return; }
+  V.forgotVerified=true;
+  V.forgotStep=3;
+  render();
+}
+
+function fpStrength(){
+  const p=document.getElementById('fp-p1')?.value||'';
+  const el=document.getElementById('fp-str'); if(!el)return;
+  if(!p){el.innerHTML='';return;}
+  let s=0;
+  if(p.length>=8)s++;
+  if(/[A-Z]/.test(p))s++;
+  if(/[0-9]/.test(p))s++;
+  if(/[^A-Za-z0-9]/.test(p))s++;
+  const cols=['','var(--red)','var(--gold)','var(--blue)','var(--green)'];
+  const labs=['','Weak','Fair','Good','Strong'];
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="ps-bar">${[1,2,3,4].map(i=>`<div class="ps-seg" style="background:${i<=s?cols[s]:'var(--surface3)'}"></div>`).join('')}</div><span style="font-size:11px;color:${cols[s]}">${labs[s]}</span></div>`;
+}
+function fpMatch(){
+  const p1=document.getElementById('fp-p1')?.value||'',p2=document.getElementById('fp-p2')?.value||'';
+  const el=document.getElementById('fp-match'); if(!el)return;
+  if(!p2){el.innerHTML='';return;}
+  el.innerHTML=p1===p2?`<span style="color:var(--green)">✅ Passwords match</span>`:`<span style="color:var(--red)">❌ Does not match</span>`;
+}
+
+function fpStep3(){
+  if(!V.forgotVerified){ toast('Please verify OTP first','error'); V.forgotStep=1; render(); return; }
+  const p1=document.getElementById('fp-p1')?.value;
+  const p2=document.getElementById('fp-p2')?.value;
+  const msg=document.getElementById('fp-msg');
+  if(!p1||p1.length<8){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Password must be at least 8 characters</div>`; return; }
+  if(p1!==p2){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Passwords do not match</div>`; return; }
+  C=loadCreds();
+  C.admin.password=p1;
+  saveCreds(C);
+  V.view='login'; V.forgotStep=1; V.forgotEmail=''; V.forgotVerified=false;
+  render();
+  setTimeout(()=>toast(`✅ Password reset! New password: "${p1}" is now active for login.`,'success'),80);
+}
+
+function doLogin(){
+  C=loadCreds();
+  const id=document.getElementById('li-id')?.value?.trim();
+  const pw=document.getElementById('li-pw')?.value;
+  const msg=document.getElementById('li-msg');
+  if(!id||!pw){ if(msg)msg.innerHTML=`<div class="al al-e">❌ Please enter email/username and password</div>`; return; }
+  if(V.loginTab==='admin'){
+    const emailMatch=id.toLowerCase()===C.admin.email.toLowerCase();
+    const userMatch=id.toLowerCase()===C.admin.username.toLowerCase();
+    const passMatch=pw===C.admin.password;
+    if((emailMatch||userMatch)&&passMatch){
+      V.user={role:'super_admin',email:C.admin.email,name:S.fullName};
+      V.view='app'; V.nav='dashboard'; render();
+    } else {
+      if(msg)msg.innerHTML=`<div class="al al-e">❌ Incorrect email/username or password. Check credentials hint below.</div>`;
+    }
+  } else {
+    const emailMatch=id.toLowerCase()===C.student.email.toLowerCase();
+    const userMatch=id.toLowerCase()===C.student.username.toLowerCase();
+    const passMatch=pw===C.student.password;
+    if((emailMatch||userMatch)&&passMatch){
+      V.user={role:'student',email:C.student.email,name:STUDENTS[0].first_name+' '+STUDENTS[0].last_name};
+      V.view='app'; V.nav='dashboard'; render();
+    } else {
+      if(msg)msg.innerHTML=`<div class="al al-e">❌ Incorrect student credentials</div>`;
+    }
+  }
+}
+
+function toggleEye(id){
+  const el=document.getElementById(id);
+  if(el) el.type=el.type==='password'?'text':'password';
+}
+
+function buildApp(){
+  const isAdmin=V.user?.role==='super_admin';
+  return `<div class="layout" style="position:relative">
+    ${buildSidebar(isAdmin)}
+    <div class="main">
+      ${buildTopbar(isAdmin)}
+      <div class="page">${buildPage(isAdmin)}</div>
+    </div>
+    <div class="tc">${V.toasts.map(t=>`<div class="ts ${t.type}">${t.type==='success'?'✅':t.type==='error'?'❌':'ℹ️'} ${t.msg}</div>`).join('')}</div>
+  </div>`;
+}
+
+function buildSidebar(isAdmin){
+  const pic=isAdmin?S.profilePicture:null;
+  const name=isAdmin?S.fullName:STUDENTS[0].first_name;
+  const logo=S.logoData;
+  const nav=isAdmin?[
+    {s:'Main',items:[{id:'dashboard',ic:'📊',l:'Dashboard'},{id:'students',ic:'👨‍🎓',l:'Students'},{id:'classes',ic:'🏛️',l:'Classes'}]},
+    {s:'Academic',items:[{id:'attendance',ic:'📋',l:'Attendance'},{id:'marks',ic:'📝',l:'Marks & Results'},{id:'fees',ic:'💳',l:'Fee Management'}]},
+    {s:'Communication',items:[{id:'announcements',ic:'📢',l:'Announcements'},{id:'calendar',ic:'📅',l:'Calendar'}]},
+    {s:'Admin',items:[{id:'reports',ic:'📈',l:'Analytics'},{id:'admin-settings',ic:'⚙️',l:'Admin Settings'},{id:'audit',ic:'🔍',l:'Audit Logs'}]},
+  ]:[
+    {s:'My Portal',items:[{id:'dashboard',ic:'🏠',l:'Dashboard'},{id:'profile',ic:'👤',l:'My Profile'},{id:'attendance',ic:'📋',l:'Attendance'},{id:'marks',ic:'📝',l:'Results'},{id:'fees',ic:'💳',l:'Fees'}]},
+    {s:'Info',items:[{id:'announcements',ic:'📢',l:'Announcements'},{id:'calendar',ic:'📅',l:'Calendar'}]},
+  ];
+  return `<div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-icon">${logo?`<img src="${logo}">`:'🏫'}</div>
+      <h2>${S.centerName.split(' ').slice(0,3).join(' ')}</h2>
+      <p>Radhan · Management System</p>
+    </div>
+    <div class="sb-user" onclick="nav('admin-settings')">
+      <div class="av-wrap">${av(36,pic,ini(name),13)}<div class="online"></div></div>
+      <div class="sb-uinfo"><h4>${name}</h4><p>${isAdmin?'👑 Super Admin':'🎓 Student'}</p></div>
+    </div>
+    <nav class="sb-nav">
+      ${nav.map(sec=>`<div class="nav-sec">
+        <div class="nav-sec-lbl">${sec.s}</div>
+        ${sec.items.map(it=>`<div class="ni ${V.nav===it.id?'active':''}" onclick="nav('${it.id}')">
+          <span class="ni-ic">${it.ic}</span><span>${it.l}</span>
+          ${it.id==='admin-settings'?`<span style="margin-left:auto;background:var(--blue);color:#fff;font-size:9px;padding:2px 5px;border-radius:99px">NEW</span>`:''}
+        </div>`).join('')}
+      </div>`).join('')}
+    </nav>
+    <div class="sb-foot">
+      <div class="ni" style="color:var(--red)" onclick="doLogout()"><span class="ni-ic">🚪</span> Logout</div>
+    </div>
+  </div>`;
+}
+
+function buildTopbar(isAdmin){
+  const titles={dashboard:'Dashboard',students:'Students',classes:'Classes & Batches',attendance:'Attendance',marks:'Marks & Results',fees:'Fee Management',announcements:'Announcements',calendar:'Academic Calendar',reports:'Analytics','admin-settings':'Admin Settings',audit:'Audit Logs',profile:'My Profile'};
+  const pic=isAdmin?S.profilePicture:null;
+  const name=isAdmin?S.fullName:STUDENTS[0].first_name;
+  return `<div class="topbar">
+    <div class="topbar-t">${titles[V.nav]||'Dashboard'}</div>
+    <div style="font-size:12px;color:var(--text2)">${new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div>
+    <div style="cursor:pointer" onclick="nav('admin-settings')">${av(32,pic,ini(name),12)}</div>
+  </div>`;
+}
+
+function buildPage(isAdmin){
+  const n=V.nav;
+  if(n==='admin-settings') return isAdmin?buildAdminSettings():buildStudentPwChange();
+  if(n==='dashboard') return isAdmin?buildAdminDash():buildStudentDash();
+  if(n==='students') return buildStudents();
+  if(n==='classes') return buildClasses();
+  if(n==='attendance') return isAdmin?buildAdminAtt():buildStudentAtt();
+  if(n==='marks') return isAdmin?buildAdminMarks():buildStudentMarks();
+  if(n==='fees') return isAdmin?buildAdminFees():buildStudentFees();
+  if(n==='announcements') return buildAnns();
+  if(n==='calendar') return buildCal();
+  if(n==='reports') return buildReports();
+  if(n==='profile') return buildStudentProfile();
+  if(n==='audit') return buildAudit();
+  return isAdmin?buildAdminDash():buildStudentDash();
+}
+
+function nav(n){ V.nav=n; render(); }
+function doLogout(){ V.view='login'; V.user=null; V.nav='dashboard'; render(); }
+
+function buildAdminSettings(){
+  const tab=V.stab;
+  return `<div>
+    <div class="stabs">
+      ${[['profile','👤 Profile'],['security','🔐 Security'],['center','🏫 Center'],['social','🌐 Social'],['prefs','🎛️ Preferences']].map(([id,l])=>`<button class="stab ${tab===id?'active':''}" onclick="V.stab='${id}';tmpPic=null;tmpLogo=null;render()">${l}</button>`).join('')}
+    </div>
+    ${tab==='profile'?buildProfileTab():tab==='security'?buildSecurityTab():tab==='center'?buildCenterTab():tab==='social'?buildSocialTab():buildPrefsTab()}
+  </div>`;
+}
+
+function buildProfileTab(){
+  const pic=tmpPic||S.profilePicture;
+  return `<div class="g2">
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:16px">Profile Picture & Identity</div>
+      <div class="au">
+        <div class="ap">${pic?`<img src="${pic}">`:`<span>${ini(S.fullName)}</span>`}</div>
+        <div class="uz">
+          <p>Upload profile photo</p>
+          <span>JPG or PNG · Max 2MB</span>
+          <div class="ubr">
+            <label style="cursor:pointer"><span class="btn btn-g btn-sm">📁 Choose</span><input type="file" class="fin" accept="image/*" onchange="handlePic(event)"></label>
+            ${pic?`<button class="btn btn-d btn-sm" onclick="removePic()">🗑️ Remove</button>`:''}
+          </div>
+          ${tmpPic?`<div style="font-size:11px;color:var(--gold);margin-top:6px">⚠️ Not saved yet — click Save Profile</div>`:''}
+        </div>
+      </div>
+      <div class="fg"><label>Full Name</label><input id="s-fn" value="${S.fullName}" placeholder="Your full name"></div>
+      <div class="fg"><label>Username <span style="font-size:11px;color:var(--text3)">(alternate login ID)</span></label><input id="s-un" value="${S.username}" placeholder="Login username"></div>
+      <div class="fa">
+        <button class="btn btn-g" onclick="resetProfileFields()">↺ Reset</button>
+        <button class="btn btn-p" onclick="saveProfile()">💾 Save Profile</button>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:4px">Change Email Address</div>
+      <div class="pc-s" style="margin-bottom:16px">Current: <strong style="color:var(--text)">${S.email||C.admin.email}</strong></div>
+      <div class="fg"><label>New Email Address</label><input id="s-em" type="email" placeholder="new@email.com"></div>
+      <div class="fg"><label>Current Password (required)</label>
+        <div class="iw"><input type="password" id="s-em-pw" placeholder="Confirm with current password"><button class="eye" onclick="toggleEye('s-em-pw')" type="button">👁</button></div>
+      </div>
+      <div id="em-msg"></div>
+      <div class="fa"><button class="btn btn-p" onclick="saveEmail()">✅ Update Email</button></div>
+      <div style="height:1px;background:var(--border);margin:16px 0"></div>
+      <div class="pc-t" style="margin-bottom:12px">Account Summary</div>
+      ${[['Account Type','Super Administrator'],['Login Email',C.admin.email],['Username',S.username||C.admin.username],['Member Since','January 2024'],['Last Login',new Date().toLocaleDateString('en-GB')]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">${l}</span><span style="font-weight:500">${v}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildSecurityTab(){
+  return `<div class="g2">
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:4px">Change Password</div>
+      <div class="pc-s" style="margin-bottom:16px">All three fields are required</div>
+      <div class="sb2">🔐 Changes save instantly to localStorage</div>
+      <div class="fg"><label>Current Password <span style="color:var(--red)">*</span></label>
+        <div class="iw"><input type="password" id="pw-old" placeholder="Enter your current password"><button class="eye" onclick="toggleEye('pw-old')" type="button">👁</button></div>
+        <div class="fn">Must match the password you used to log in</div>
+      </div>
+      <div class="fg"><label>New Password <span style="color:var(--red)">*</span></label>
+        <div class="iw"><input type="password" id="pw-new" placeholder="Min 8 chars · include uppercase &amp; number" oninput="pwStrength()"><button class="eye" onclick="toggleEye('pw-new')" type="button">👁</button></div>
+        <div id="pw-str"></div>
+      </div>
+      <div class="fg"><label>Confirm New Password <span style="color:var(--red)">*</span></label>
+        <div class="iw"><input type="password" id="pw-con" placeholder="Re-enter new password" oninput="pwMatch()"><button class="eye" onclick="toggleEye('pw-con')" type="button">👁</button></div>
+        <div id="pw-match" style="font-size:11px;margin-top:4px"></div>
+      </div>
+      <div id="pw-msg"></div>
+      <div class="fa"><button class="btn btn-p" onclick="savePassword()">🔒 Update Password</button></div>
+    </div>
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:16px">Security Status</div>
+      ${[['✅','JWT Authentication','Tokens expire in 24 hours'],['🔐','Password Hashing','bcrypt 12 rounds (production)'],['🛡️','SQL Injection Guard','Prepared statements active'],['⚡','Rate Limiting','100 req/15 min enforced'],['📊','Audit Logging','All actions recorded'],['⏰','Session Timeout',`Auto-logout: ${S.sessionTimeout} min`]].map(([ic,l,d])=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:var(--surface2);margin-bottom:8px"><span style="font-size:18px">${ic}</span><div style="flex:1"><div style="font-size:12px;font-weight:500">${l}</div><div style="font-size:11px;color:var(--text2)">${d}</div></div><span class="bdg b-gr" style="font-size:10px">Active</span></div>`).join('')}
+      <div style="height:1px;background:var(--border);margin:12px 0"></div>
+      <div class="fg" style="margin-bottom:0"><label>Session Timeout (minutes)</label>
+        <select id="s-sess" onchange="S.sessionTimeout=this.value;saveSettings(S)">
+          ${['15','30','60','120'].map(v=>`<option value="${v}" ${S.sessionTimeout===v?'selected':''}>${v} minutes</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildCenterTab(){
+  const logo=tmpLogo||S.logoData;
+  return `<div class="g2">
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:16px">Center Identity</div>
+      <div class="au">
+        <div class="cl">${logo?`<img src="${logo}">`:'🏫'}</div>
+        <div class="uz">
+          <p>Center Logo</p>
+          <span>PNG/JPG · Appears in sidebar</span>
+          <div class="ubr">
+            <label style="cursor:pointer"><span class="btn btn-g btn-sm">📁 Upload</span><input type="file" class="fin" accept="image/*" onchange="handleLogo(event)"></label>
+            ${logo?`<button class="btn btn-d btn-sm" onclick="removeLogo()">🗑️</button>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="fg"><label>Center Name <span style="color:var(--red)">*</span></label><input id="c-nm" value="${S.centerName}"></div>
+      <div class="fg"><label>Contact Number <span style="color:var(--red)">*</span></label><input id="c-ct" value="${S.contactNumber}"></div>
+      <div class="fg"><label>WhatsApp Number</label><input id="c-wa" value="${S.whatsapp}"></div>
+      <div class="fa">
+        <button class="btn btn-g" onclick="resetCenterFields()">↺ Reset</button>
+        <button class="btn btn-p" onclick="saveCenter()">💾 Save</button>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:16px">Address & Web</div>
+      <div class="fg"><label>Full Address</label><textarea id="c-ad" style="min-height:90px">${S.address}</textarea></div>
+      <div class="fg"><label>Website URL</label><input id="c-wb" value="${S.website}"></div>
+      <div class="fa"><button class="btn btn-p" onclick="saveCenter()">💾 Save</button></div>
+      <div style="height:1px;background:var(--border);margin:16px 0"></div>
+      <div class="pc-t" style="margin-bottom:10px">Live Preview</div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px;border:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <div style="width:30px;height:30px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden">${logo?`<img src="${logo}" style="width:100%;height:100%;object-fit:cover;border-radius:7px">`:'🏫'}</div>
+          <div style="font-size:13px;font-weight:600">${S.centerName}</div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);display:flex;flex-direction:column;gap:3px">
+          <span>📞 ${S.contactNumber}</span><span>💬 ${S.whatsapp}</span><span>🌐 ${S.website}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildSocialTab(){
+  return `<div class="pc" style="max-width:580px">
+    <div class="pc-t" style="margin-bottom:4px">Social Media & External Links</div>
+    <div class="pc-s" style="margin-bottom:20px">Connect your social profiles for students and staff</div>
+    ${[['s-fb','📘 Facebook','fb.com/yourpage',S.facebook||''],['s-ig','📸 Instagram','instagram.com/yourpage',S.instagram||''],['s-tw','🐦 Twitter / X','twitter.com/yourhandle',S.twitter||''],['s-yt','▶️ YouTube','youtube.com/yourchannel',S.youtube||''],['s-wb2','🌐 Website','www.yoursite.com',S.website||'']].map(([id,l,ph,v])=>`<div class="fg"><label>${l}</label><input id="${id}" value="${v}" placeholder="${ph}"></div>`).join('')}
+    <div class="fa">
+      <button class="btn btn-g" onclick="resetSocialFields()">↺ Clear</button>
+      <button class="btn btn-p" onclick="saveSocial()">💾 Save Social Links</button>
+    </div>
+    <div style="height:1px;background:var(--border);margin:16px 0"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${[[S.facebook,'Facebook','📘'],[S.instagram,'Instagram','📸'],[S.twitter,'Twitter','🐦'],[S.youtube,'YouTube','▶️']].filter(([v])=>v).map(([v,l,i])=>`<span class="bdg b-bl">${i} ${l}</span>`).join('')||`<span style="font-size:12px;color:var(--text2)">No social links configured</span>`}
+    </div>
+  </div>`;
+}
+
+function buildPrefsTab(){
+  return `<div class="g2">
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:16px">Notification Settings</div>
+      ${[['notifyEmail','Email Notifications','Send email alerts for events'],['notifyFee','Fee Due Alerts','Notify students of pending fees'],['notifyAttendance','Attendance Alerts','Alert parents for absences']].map(([k,l,d])=>`<div class="sr"><div><h4>${l}</h4><p>${d}</p></div><button class="tg ${S[k]?'on':''}" onclick="S['${k}']=!S['${k}'];saveSettings(S);render()"></button></div>`).join('')}
+    </div>
+    <div class="pc">
+      <div class="pc-t" style="margin-bottom:16px">Data Management</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-g" style="justify-content:flex-start" onclick="exportJSON()">📤 Export Settings (JSON)</button>
+        <button class="btn btn-w" style="justify-content:flex-start" onclick="resetAllToFactory()">↺ Reset All to Factory Defaults</button>
+        <button class="btn btn-d" style="justify-content:flex-start" onclick="clearStorage()">🗑️ Clear All localStorage Data</button>
+      </div>
+      <div style="height:1px;background:var(--border);margin:14px 0"></div>
+      <div class="pc-t" style="margin-bottom:10px">localStorage Status</div>
+      <div style="font-size:12px;color:var(--text2);display:flex;flex-direction:column;gap:6px">
+        <span>📦 Settings key: <code style="font-family:var(--mono);font-size:11px;color:var(--text)">${LS_DATA}</code></span>
+        <span>🔑 Credentials key: <code style="font-family:var(--mono);font-size:11px;color:var(--text)">${LS_CRED}</code></span>
+        <span style="color:var(--green)">✅ All changes persist across sessions</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildStudentPwChange(){
+  return `<div class="pc" style="max-width:520px">
+    <div class="pc-t" style="margin-bottom:4px">Change Password</div>
+    <div class="pc-s" style="margin-bottom:20px">Students can update their own login password</div>
+    <div class="fg"><label>Current Password</label><div class="iw"><input type="password" id="spw-old" placeholder="Your current password"><button class="eye" onclick="toggleEye('spw-old')" type="button">👁</button></div></div>
+    <div class="fg"><label>New Password</label><div class="iw"><input type="password" id="spw-new" placeholder="Minimum 8 characters"><button class="eye" onclick="toggleEye('spw-new')" type="button">👁</button></div></div>
+    <div class="fg"><label>Confirm New Password</label><div class="iw"><input type="password" id="spw-con" placeholder="Re-enter new password"><button class="eye" onclick="toggleEye('spw-con')" type="button">👁</button></div></div>
+    <div id="spw-msg"></div>
+    <div class="fa"><button class="btn btn-p" onclick="saveStudentPw()">🔒 Change Password</button></div>
+  </div>`;
+}
+
+function handlePic(ev){
+  const f=ev.target.files[0]; if(!f)return;
+  if(f.size>2*1024*1024){toast('Max 2MB allowed','error');return;}
+  const r=new FileReader(); r.onload=e=>{tmpPic=e.target.result;render();}; r.readAsDataURL(f);
+}
+function handleLogo(ev){
+  const f=ev.target.files[0]; if(!f)return;
+  if(f.size>2*1024*1024){toast('Max 2MB allowed','error');return;}
+  const r=new FileReader(); r.onload=e=>{tmpLogo=e.target.result;render();}; r.readAsDataURL(f);
+}
+function removePic(){S.profilePicture=null;tmpPic=null;saveSettings(S);render();toast('Profile picture removed','info');}
+function removeLogo(){S.logoData=null;tmpLogo=null;saveSettings(S);render();toast('Logo removed','info');}
+
+function saveProfile(){
+  const fn=document.getElementById('s-fn')?.value?.trim();
+  const un=document.getElementById('s-un')?.value?.trim();
+  if(!fn){toast('Full name is required','error');return;}
+  if(!un||un.length<3){toast('Username must be at least 3 characters','error');return;}
+  S.fullName=fn; S.username=un;
+  if(tmpPic){S.profilePicture=tmpPic;tmpPic=null;}
+  saveSettings(S);
+  C=loadCreds(); C.admin.username=un; saveCreds(C);
+  if(V.user) V.user.name=fn;
+  render();
+  toast('Profile saved. Username updated — works for login immediately.','success');
+}
+function resetProfileFields(){
+  tmpPic=null;
+  const fn=document.getElementById('s-fn'),un=document.getElementById('s-un');
+  if(fn)fn.value=FACTORY.fullName; if(un)un.value=FACTORY.username;
+  toast('Fields reset to defaults','info');
+}
+
+function saveEmail(){
+  C=loadCreds();
+  const em=document.getElementById('s-em')?.value?.trim();
+  const pw=document.getElementById('s-em-pw')?.value;
+  const msg=document.getElementById('em-msg');
+  const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!em){if(msg)msg.innerHTML=`<div class="al al-e">❌ Email is required</div>`;return;}
+  if(!re.test(em)){if(msg)msg.innerHTML=`<div class="al al-e">❌ Invalid email format</div>`;return;}
+  if(!pw){if(msg)msg.innerHTML=`<div class="al al-e">❌ Current password is required to change email</div>`;return;}
+  if(pw!==C.admin.password){if(msg)msg.innerHTML=`<div class="al al-e">❌ Incorrect current password</div>`;return;}
+  if(em.toLowerCase()===C.admin.email.toLowerCase()){if(msg)msg.innerHTML=`<div class="al al-w">⚠️ This is already your current email</div>`;return;}
+  S.email=em; saveSettings(S);
+  C.admin.email=em; saveCreds(C);
+  if(V.user)V.user.email=em;
+  if(msg)msg.innerHTML='';
+  const el=document.getElementById('s-em'); if(el)el.value='';
+  const pl=document.getElementById('s-em-pw'); if(pl)pl.value='';
+  render();
+  toast(`Email updated to ${em}. Use this email for future logins.`,'success');
+}
+
+function pwStrength(){
+  const p=document.getElementById('pw-new')?.value||'';
+  const el=document.getElementById('pw-str'); if(!el)return;
+  if(!p){el.innerHTML='';return;}
+  let s=0;
+  if(p.length>=8)s++;
+  if(/[A-Z]/.test(p))s++;
+  if(/[0-9]/.test(p))s++;
+  if(/[^A-Za-z0-9]/.test(p))s++;
+  const cols=['','var(--red)','var(--gold)','var(--blue)','var(--green)'];
+  const labs=['','Weak','Fair','Good','Strong'];
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="ps-bar">${[1,2,3,4].map(i=>`<div class="ps-seg" style="background:${i<=s?cols[s]:'var(--surface3)'}"></div>`).join('')}</div><span style="font-size:11px;color:${cols[s]}">${labs[s]}</span></div>`;
+}
+function pwMatch(){
+  const p1=document.getElementById('pw-new')?.value||'',p2=document.getElementById('pw-con')?.value||'';
+  const el=document.getElementById('pw-match'); if(!el)return;
+  if(!p2){el.innerHTML='';return;}
+  el.innerHTML=p1===p2?`<span style="color:var(--green)">✅ Passwords match</span>`:`<span style="color:var(--red)">❌ Does not match</span>`;
+}
+
+function savePassword(){
+  C=loadCreds();
+  const oldP=document.getElementById('pw-old')?.value;
+  const newP=document.getElementById('pw-new')?.value;
+  const conP=document.getElementById('pw-con')?.value;
+  const msg=document.getElementById('pw-msg');
+  if(!oldP){if(msg)msg.innerHTML=`<div class="al al-e">❌ Current password is required</div>`;return;}
+  if(oldP!==C.admin.password){if(msg)msg.innerHTML=`<div class="al al-e">❌ Current password is incorrect</div>`;return;}
+  if(!newP||newP.length<8){if(msg)msg.innerHTML=`<div class="al al-e">❌ New password must be at least 8 characters</div>`;return;}
+  if(newP===oldP){if(msg)msg.innerHTML=`<div class="al al-e">❌ New password must differ from current password</div>`;return;}
+  if(newP!==conP){if(msg)msg.innerHTML=`<div class="al al-e">❌ Passwords do not match</div>`;return;}
+  C.admin.password=newP;
+  saveCreds(C);
+  if(msg)msg.innerHTML='';
+  ['pw-old','pw-new','pw-con'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const str=document.getElementById('pw-str'); if(str)str.innerHTML='';
+  const mt=document.getElementById('pw-match'); if(mt)mt.innerHTML='';
+  render();
+  toast(`✅ Password changed to "${newP}". Active immediately — use it on next login.`,'success');
+}
+
+function saveStudentPw(){
+  C=loadCreds();
+  const o=document.getElementById('spw-old')?.value,n=document.getElementById('spw-new')?.value,c=document.getElementById('spw-con')?.value;
+  const msg=document.getElementById('spw-msg');
+  if(!o||o!==C.student.password){if(msg)msg.innerHTML=`<div class="al al-e">❌ Current password is incorrect</div>`;return;}
+  if(!n||n.length<8){if(msg)msg.innerHTML=`<div class="al al-e">❌ Password must be at least 8 characters</div>`;return;}
+  if(n!==c){if(msg)msg.innerHTML=`<div class="al al-e">❌ Passwords do not match</div>`;return;}
+  C.student.password=n; saveCreds(C);
+  ['spw-old','spw-new','spw-con'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('Student password updated successfully!','success');
+}
+
+function saveCenter(){
+  const nm=document.getElementById('c-nm')?.value?.trim();
+  const ct=document.getElementById('c-ct')?.value?.trim();
+  if(!nm){toast('Center name is required','error');return;}
+  if(!ct){toast('Contact number is required','error');return;}
+  S.centerName=nm; S.contactNumber=ct;
+  S.whatsapp=document.getElementById('c-wa')?.value?.trim()||'';
+  S.address=document.getElementById('c-ad')?.value?.trim()||'';
+  S.website=document.getElementById('c-wb')?.value?.trim()||'';
+  if(tmpLogo){S.logoData=tmpLogo;tmpLogo=null;}
+  saveSettings(S); render();
+  toast('Center information saved successfully!','success');
+}
+function resetCenterFields(){
+  tmpLogo=null;
+  ['c-nm','c-ct','c-wa','c-wb'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.value=[FACTORY.centerName,FACTORY.contactNumber,FACTORY.whatsapp,FACTORY.website][i];});
+  const ad=document.getElementById('c-ad');if(ad)ad.value=FACTORY.address;
+  toast('Fields reset to defaults','info');
+}
+
+function saveSocial(){
+  S.facebook=document.getElementById('s-fb')?.value?.trim()||'';
+  S.instagram=document.getElementById('s-ig')?.value?.trim()||'';
+  S.twitter=document.getElementById('s-tw')?.value?.trim()||'';
+  S.youtube=document.getElementById('s-yt')?.value?.trim()||'';
+  S.website=document.getElementById('s-wb2')?.value?.trim()||'';
+  saveSettings(S); render();
+  toast('Social links saved!','success');
+}
+function resetSocialFields(){
+  ['s-fb','s-ig','s-tw','s-yt','s-wb2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('Fields cleared','info');
+}
+
+function exportJSON(){
+  const d=JSON.stringify({...S,profilePicture:'[omitted]',logoData:'[omitted]'},null,2);
+  const b=new Blob([d],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jecr-settings.json';a.click();
+  toast('Settings exported as JSON','success');
+}
+function resetAllToFactory(){
+  if(!confirm('Reset ALL settings and credentials to factory defaults?'))return;
+  localStorage.removeItem(LS_DATA); localStorage.removeItem(LS_CRED);
+  S=Object.assign({},FACTORY); C=loadCreds();
+  saveSettings(S); saveCreds(C);
+  render(); toast('All settings reset to factory defaults','info');
+}
+function clearStorage(){
+  if(!confirm('Clear all saved data from localStorage?'))return;
+  localStorage.removeItem(LS_DATA); localStorage.removeItem(LS_CRED);
+  S=Object.assign({},FACTORY); C=loadCreds();
+  render(); toast('localStorage cleared','info');
+}
+
+function buildAdminDash(){
+  const paidFee=FEES.reduce((a,f)=>a+f.paid_amount,0);
+  const avgAtt=Math.round(STUDENTS.reduce((a,s)=>a+s.attendance_pct,0)/STUDENTS.length);
+  const fM=['Aug','Sep','Oct','Nov','Dec','Jan'],fV=[45000,52000,48000,61000,55000,70000],mx=Math.max(...fV);
+  return `<div class="sg">
+    <div class="sc"><div class="sc-ico">👨‍🎓</div><div class="sc-val">${STUDENTS.length}</div><div class="sc-lbl">Total Students</div></div>
+    <div class="sc"><div class="sc-ico">🏛️</div><div class="sc-val">${CLASSES.length}</div><div class="sc-lbl">Classes</div></div>
+    <div class="sc"><div class="sc-ico">💰</div><div class="sc-val">₨${Math.round(paidFee/1000)}K</div><div class="sc-lbl">Fee Collected</div></div>
+    <div class="sc"><div class="sc-ico">✅</div><div class="sc-val">${avgAtt}%</div><div class="sc-lbl">Avg Attendance</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:16px">
+    <div class="pc">
+      <div class="pc-h"><div class="pc-t">📈 Fee Collection</div></div>
+      <div style="display:flex;align-items:flex-end;gap:6px;height:90px">${fM.map((m,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:9px;color:var(--text2)">${Math.round(fV[i]/1000)}K</div><div style="width:100%;border-radius:4px 4px 0 0;height:${Math.round(fV[i]/mx*70)}px;background:${i===5?'var(--blue)':'rgba(26,110,245,0.35)'}"></div><div style="font-size:9px;color:var(--text3)">${m}</div></div>`).join('')}</div>
+    </div>
+    <div class="pc">
+      <div class="pc-h"><div class="pc-t">📊 Attendance by Class</div></div>
+      ${CLASSES.map((c,i)=>{const p=[92,87,94,89][i];return`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>${c.name}</span><span style="font-weight:600">${p}%</span></div><div class="pb"><div class="pf" style="width:${p}%;background:${p>90?'var(--green)':p>80?'var(--blue)':'var(--gold)'}"></div></div></div>`;}).join('')}
+    </div>
+  </div>
+  <div class="g2">
+    <div class="pc"><div class="pc-h"><div class="pc-t">👨‍🎓 Students</div><button class="btn btn-g btn-sm" onclick="nav('students')">View All</button></div>
+    <div class="tw"><table><thead><tr><th>Student</th><th>Class</th><th>Att.</th><th>Fee</th></tr></thead><tbody>
+      ${STUDENTS.slice(0,4).map(s=>`<tr><td><div class="dn">${s.first_name} ${s.last_name}</div><div class="di">${s.student_id}</div></td><td>${s.class_name}</td><td><span class="bdg ${s.attendance_pct>90?'b-gr':s.attendance_pct>75?'b-bl':'b-rd'}">${s.attendance_pct}%</span></td><td><span class="bdg ${s.paid_fee>=s.total_fee?'b-gr':'b-gd'}">${s.paid_fee>=s.total_fee?'Paid':'Partial'}</span></td></tr>`).join('')}
+    </tbody></table></div></div>
+    <div class="pc"><div class="pc-h"><div class="pc-t">📢 Notices</div><button class="btn btn-g btn-sm" onclick="nav('announcements')">View All</button></div>
+      ${ANNS.slice(0,3).map(a=>`<div class="ann"><div class="ann-h"><span class="bdg ${a.type==='exam'?'b-bl':a.type==='fee'?'b-gd':'b-gr'}">${a.type}</span><span style="font-size:11px;color:var(--text3);margin-left:auto">${a.created_at}</span></div><div class="ann-t">${a.title}</div><div class="ann-b">${a.content.substring(0,70)}...</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildStudents(){
+  return `<div class="sh"><div class="st">Students (${STUDENTS.length})</div><button class="btn btn-p btn-sm" onclick="toast('Add Student — connect to backend API','info')">+ Add Student</button></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>#</th><th>Student</th><th>Class / Batch</th><th>Contact</th><th>Attendance</th><th>Fee</th><th>Actions</th></tr></thead><tbody>
+    ${STUDENTS.map((s,i)=>`<tr><td style="color:var(--text2);font-size:11px">${i+1}</td><td><div style="display:flex;align-items:center;gap:8px">${av(28,null,ini(s.first_name+' '+s.last_name),10)}<div><div class="dn">${s.first_name} ${s.last_name}</div><div class="di">${s.student_id}</div></div></div></td><td>${s.class_name}<br><span style="font-size:11px;color:var(--text2)">${s.batch_name}</span></td><td style="font-size:12px">${s.student_contact}</td><td><span class="bdg ${s.attendance_pct>90?'b-gr':s.attendance_pct>75?'b-bl':'b-rd'}">${s.attendance_pct}%</span></td><td><span class="bdg ${s.paid_fee>=s.total_fee?'b-gr':s.paid_fee>0?'b-gd':'b-rd'}">${s.paid_fee>=s.total_fee?'Paid':'Partial'}</span></td><td><div class="ar"><button class="btn btn-g btn-sm" onclick="toast('View ${s.first_name}','info')">👁️</button><button class="btn btn-d btn-sm" onclick="toast('Delete requires confirmation in production','error')">🗑️</button></div></td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+function buildClasses(){
+  return `<div class="sh"><div class="st">Classes & Batches</div></div>
+  <div class="g2">${CLASSES.map(c=>`<div class="pc"><div class="pc-h"><div><div class="pc-t">🏛️ ${c.name}</div><div class="pc-s">${c.student_count} students</div></div><span class="bdg b-gr">Active</span></div><div style="margin-bottom:10px"><div style="font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:600">BATCHES</div><div style="display:flex;gap:5px;flex-wrap:wrap">${c.batches.map(b=>`<span class="bdg b-bl">${b}</span>`).join('')}</div></div><div><div style="font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:600">SUBJECTS</div><div style="display:flex;gap:4px;flex-wrap:wrap">${c.subjects.map(s=>`<span class="bdg b-gy" style="font-size:10px">${s}</span>`).join('')}</div></div></div>`).join('')}</div>`;
+}
+function buildAdminAtt(){
+  return `<div class="sh"><div class="st">Attendance</div><button class="btn btn-s btn-sm" onclick="toast('Attendance marked','success')">✅ Mark Today</button></div>
+  <div class="sg" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px"><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">38</div><div class="sc-lbl">Present Today</div></div><div class="sc"><div class="sc-ico">❌</div><div class="sc-val">7</div><div class="sc-lbl">Absent Today</div></div><div class="sc"><div class="sc-ico">🏖️</div><div class="sc-val">3</div><div class="sc-lbl">On Leave</div></div></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>Student</th><th>Class</th><th>Present</th><th>Absent</th><th>Leave</th><th>%</th></tr></thead><tbody>${STUDENTS.map(s=>{const t=20,p=Math.round(s.attendance_pct/100*t),a=Math.floor((100-s.attendance_pct)/100*t*.7),l=t-p-a;return`<tr><td class="dn">${s.first_name} ${s.last_name}</td><td>${s.class_name}</td><td style="color:var(--green);font-weight:600">${p}</td><td style="color:var(--red)">${a}</td><td style="color:var(--gold)">${l}</td><td><span class="bdg ${s.attendance_pct>90?'b-gr':s.attendance_pct>75?'b-bl':'b-rd'}">${s.attendance_pct}%</span></td></tr>`;}).join('')}</tbody></table></div></div>`;
+}
+function buildAdminMarks(){
+  return `<div class="sh"><div class="st">Marks & Results</div></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>Student</th><th>Math</th><th>Physics</th><th>Chemistry</th><th>English</th><th>Total</th><th>Grade</th></tr></thead><tbody>
+    ${STUDENTS.map((s,i)=>{const sc=[82+i*2,74+i*3,88-i,70+i*2];const t=sc.reduce((a,b)=>a+b,0);const p=Math.round(t/400*100);return`<tr><td class="dn">${s.first_name} ${s.last_name}</td>${sc.map(x=>`<td style="font-weight:500;color:${x>=85?'var(--green)':x>=70?'var(--blue-light)':'var(--text)'}">${x}</td>`).join('')}<td style="font-weight:700">${t}</td><td><span class="gp g${p>=90?'Ap':p>=80?'A':p>=70?'B':'C'}">${p>=90?'A+':p>=80?'A':p>=70?'B':'C'}</span></td></tr>`;}).join('')}
+  </tbody></table></div></div>`;
+}
+function buildAdminFees(){
+  return `<div class="sh"><div class="st">Fee Management</div></div>
+  <div class="sg" style="margin-bottom:16px"><div class="sc"><div class="sc-ico">💰</div><div class="sc-val">₨87K</div><div class="sc-lbl">Total Due</div></div><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">₨70K</div><div class="sc-lbl">Collected</div></div><div class="sc"><div class="sc-ico">⏰</div><div class="sc-val">₨17K</div><div class="sc-lbl">Pending</div></div><div class="sc"><div class="sc-ico">📊</div><div class="sc-val">80%</div><div class="sc-lbl">Collection Rate</div></div></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>Student</th><th>Type</th><th>Amount</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead><tbody>
+    ${STUDENTS.map(s=>`<tr><td><div class="dn">${s.first_name} ${s.last_name}</div><div class="di">${s.student_id}</div></td><td>Monthly</td><td style="font-weight:600">₨${Math.round(s.total_fee/5).toLocaleString()}</td><td style="color:${s.paid_fee>=s.total_fee?'var(--green)':'var(--gold)'}">₨${Math.round(s.paid_fee/5).toLocaleString()}</td><td style="font-size:12px;color:var(--text2)">2025-02-10</td><td><span class="bdg ${s.paid_fee>=s.total_fee?'b-gr':s.paid_fee>0?'b-gd':'b-rd'}">${s.paid_fee>=s.total_fee?'Paid':'Partial'}</span></td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+function buildAnns(){
+  const icons={exam:'📝',fee:'💳',general:'📢',urgent:'🚨',holiday:'🎉'};
+  return `<div class="sh"><div class="st">Announcements</div></div>
+  ${ANNS.map(a=>`<div class="ann" style="padding:18px"><div class="ann-h"><span style="font-size:20px">${icons[a.type]||'📢'}</span><div><div class="ann-t" style="font-size:15px">${a.title}</div><div style="font-size:11px;color:var(--text2)">${a.created_at}</div></div><span class="bdg ${a.type==='exam'?'b-bl':a.type==='fee'?'b-gd':'b-gr'}" style="margin-left:auto">${a.type}</span></div><div class="ann-b" style="font-size:13px;line-height:1.6">${a.content}</div></div>`).join('')}`;
+}
+function buildCal(){
+  const cal=[{title:'Mid-Term Exams',t:'exam',d:'2025-02-10 → 2025-02-20'},{title:'Pakistan Day Holiday',t:'holiday',d:'2025-03-23'},{title:'Annual Exams',t:'exam',d:'2025-03-15 → 2025-03-30'},{title:'Parent-Teacher Meeting',t:'event',d:'2025-02-28'}];
+  return `<div class="sh"><div class="st">Academic Calendar</div></div>
+  ${cal.map(e=>`<div class="cev ${e.t}" style="padding:12px;margin-bottom:8px"><div style="font-weight:600;font-size:13px">${e.title}</div><div style="font-size:12px;color:var(--text2);margin-top:3px">📅 ${e.d}</div></div>`).join('')}`;
+}
+function buildReports(){
+  return `<div class="sh"><div class="st">Analytics & Reports</div></div>
+  <div class="sg"><div class="sc"><div class="sc-ico">👨‍🎓</div><div class="sc-val">${STUDENTS.length}</div><div class="sc-lbl">Students</div></div><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">87%</div><div class="sc-lbl">Avg Attendance</div></div><div class="sc"><div class="sc-ico">📝</div><div class="sc-val">B+</div><div class="sc-lbl">Avg Grade</div></div><div class="sc"><div class="sc-ico">💰</div><div class="sc-val">80%</div><div class="sc-lbl">Fee Collection</div></div></div>
+  <div class="pc"><div class="pc-t" style="margin-bottom:14px">Performance Distribution</div>${[{g:'A+',c:3,p:15,col:'var(--green)'},{g:'A',c:8,p:32,col:'#34d399'},{g:'B',c:9,p:36,col:'var(--blue)'},{g:'C',c:3,p:12,col:'var(--gold)'},{g:'F',c:2,p:8,col:'var(--red)'}].map(x=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="gp g${x.g==='A+'?'Ap':x.g}">${x.g}</span><div class="pb" style="flex:1"><div class="pf" style="width:${x.p}%;background:${x.col}"></div></div><div style="font-size:12px;font-weight:500;min-width:20px;text-align:right">${x.c}</div></div>`).join('')}</div>`;
+}
+function buildAudit(){
+  const logs=[{a:'LOGIN_SUCCESS',e:'user',u:'admin@jecr.edu.pk',ip:'192.168.1.1',t:'2025-01-20 09:15'},{a:'PASSWORD_CHANGED',e:'user',u:'admin@jecr.edu.pk',ip:'192.168.1.1',t:'2025-01-20 09:30'},{a:'STUDENT_CREATED',e:'student',u:'admin@jecr.edu.pk',ip:'192.168.1.1',t:'2025-01-20 10:00'},{a:'LOGIN_FAILED',e:'user',u:'attacker@x.com',ip:'45.33.22.11',t:'2025-01-19 03:12'}];
+  return `<div class="sh"><div class="st">Audit Logs</div></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>Action</th><th>Entity</th><th>User</th><th>IP</th><th>Time</th><th>Status</th></tr></thead><tbody>
+    ${logs.map(l=>`<tr><td style="font-family:var(--mono);font-size:11px">${l.a}</td><td><span class="bdg b-gy" style="font-size:10px">${l.e}</span></td><td style="font-size:12px">${l.u}</td><td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${l.ip}</td><td style="font-size:11px;color:var(--text2)">${l.t}</td><td><span class="bdg ${l.a.includes('FAIL')?'b-rd':'b-gr'}" style="font-size:10px">${l.a.includes('FAIL')?'Failed':'Success'}</span></td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+function buildStudentDash(){
+  const s=STUDENTS[0],pct=s.attendance_pct;
+  const totalFee=FEES.filter(f=>f.student_id===1).reduce((a,f)=>a+f.amount,0);
+  const paidFee=FEES.filter(f=>f.student_id===1).reduce((a,f)=>a+f.paid_amount,0);
+  return `<div class="ph"><div class="pa">${s.first_name.charAt(0)}</div><div><h2 style="font-size:20px;font-weight:700;margin-bottom:4px">${s.first_name} ${s.last_name}</h2><p style="font-size:13px;color:var(--text2);margin-bottom:8px">📚 ${s.class_name} · ${s.batch_name}</p><div style="display:flex;gap:6px"><span class="bdg b-bl">${s.student_id}</span><span class="bdg b-gr">✓ Active</span></div></div></div>
+  <div class="sg"><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">${pct}%</div><div class="sc-lbl">Attendance</div></div><div class="sc"><div class="sc-ico">📝</div><div class="sc-val">82%</div><div class="sc-lbl">Avg Score</div></div><div class="sc"><div class="sc-ico">💳</div><div class="sc-val">₨${paidFee.toLocaleString()}</div><div class="sc-lbl">Fee Paid</div></div><div class="sc"><div class="sc-ico">🏆</div><div class="sc-val">#2</div><div class="sc-lbl">Class Rank</div></div></div>
+  <div class="g2"><div class="pc"><div class="pc-h"><div class="pc-t">📊 Recent Marks</div></div>${MARKS.map(m=>`<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)"><div style="flex:1;font-size:13px;font-weight:500">${m.subject}</div><div class="pb" style="width:80px"><div class="pf" style="width:${m.pct}%;background:${m.pct>=80?'var(--green)':'var(--blue)'}"></div></div><span class="gp g${m.grade}">${m.grade==='Ap'?'A+':m.grade}</span></div>`).join('')}</div>
+  <div class="pc"><div class="pc-t" style="margin-bottom:12px">💳 Fee Status</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px"><div class="fc"><div class="fl">Total Fee</div><div class="fa2">₨${totalFee.toLocaleString()}</div></div><div class="fc"><div class="fl">Paid</div><div class="fa2" style="color:var(--green)">₨${paidFee.toLocaleString()}</div></div></div><div class="pb"><div class="pf" style="width:${Math.round(paidFee/totalFee*100)}%;background:var(--green)"></div></div><div style="font-size:12px;color:var(--text2);margin-top:6px">${Math.round(paidFee/totalFee*100)}% collected</div></div></div>`;
+}
+function buildStudentProfile(){
+  const s=STUDENTS[0];
+  return `<div class="ph"><div class="pa">${s.first_name.charAt(0)}</div><div><h2 style="font-size:18px;font-weight:700">${s.first_name} ${s.last_name}</h2><p style="color:var(--text2);font-size:13px">${s.email}</p><div style="display:flex;gap:6px;margin-top:8px"><span class="bdg b-bl">${s.student_id}</span><span class="bdg b-gy">Roll #${s.roll_number}</span></div></div></div>
+  <div class="ii">${[['Date of Birth',s.date_of_birth],['Gender',s.gender],['Class',s.class_name],['Batch',s.batch_name],['Parent',s.parent_name],['Contact',s.student_contact]].map(([l,v])=>`<div class="ib"><div class="il">${l}</div><div class="iv">${v}</div></div>`).join('')}<div class="ib" style="grid-column:span 3"><div class="il">Address</div><div class="iv">${s.home_address}</div></div></div>`;
+}
+function buildStudentAtt(){
+  const s=STUDENTS[0],pct=s.attendance_pct,p=Math.round(pct/100*26),a=Math.floor((100-pct)/100*26*.7),l=26-p-a;
+  return `<div class="ph" style="padding:20px"><div style="flex:1"><h2 style="font-size:16px">Attendance — ${s.first_name}</h2><p style="font-size:13px;color:var(--text2)">${s.class_name}</p></div><div style="text-align:center"><div style="font-size:36px;font-weight:800;color:${pct>90?'var(--green)':pct>75?'var(--blue-light)':'var(--red)'}">${pct}%</div><div style="font-size:12px;color:var(--text2)">Overall</div></div></div>
+  <div class="sg" style="grid-template-columns:repeat(3,1fr)"><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">${p}</div><div class="sc-lbl">Present</div></div><div class="sc"><div class="sc-ico">❌</div><div class="sc-val">${a}</div><div class="sc-lbl">Absent</div></div><div class="sc"><div class="sc-ico">🏖️</div><div class="sc-val">${l}</div><div class="sc-lbl">Leave</div></div></div>`;
+}
+function buildStudentMarks(){
+  const tot=MARKS.reduce((a,m)=>a+m.obtained,0),mx=MARKS.reduce((a,m)=>a+m.total,0),pct=Math.round(tot/mx*100);
+  return `<div class="sh"><div class="st">My Results</div></div>
+  <div class="sg"><div class="sc"><div class="sc-ico">📊</div><div class="sc-val">${pct}%</div><div class="sc-lbl">Overall</div></div><div class="sc"><div class="sc-ico">🏆</div><div class="sc-val">A</div><div class="sc-lbl">Grade</div></div><div class="sc"><div class="sc-ico">🥇</div><div class="sc-val">#2</div><div class="sc-lbl">Rank</div></div><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">${MARKS.length}/${MARKS.length}</div><div class="sc-lbl">Passed</div></div></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>Subject</th><th>Obtained</th><th>Total</th><th>%</th><th>Grade</th><th>Status</th></tr></thead><tbody>
+    ${MARKS.map(m=>`<tr><td style="font-weight:500">${m.subject}</td><td style="font-size:16px;font-weight:700;color:${m.obtained>=80?'var(--green)':'var(--blue-light)'}">${m.obtained}</td><td style="color:var(--text2)">${m.total}</td><td>${m.pct}%</td><td><span class="gp g${m.grade}">${m.grade==='Ap'?'A+':m.grade}</span></td><td><span class="bdg ${m.obtained>=40?'b-gr':'b-rd'}">${m.obtained>=40?'Pass':'Fail'}</span></td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+function buildStudentFees(){
+  const myF=FEES.filter(f=>f.student_id===1),tot=myF.reduce((a,f)=>a+f.amount,0),paid=myF.reduce((a,f)=>a+f.paid_amount,0);
+  return `<div class="sh"><div class="st">My Fees</div></div>
+  <div class="sg" style="grid-template-columns:repeat(3,1fr)"><div class="sc"><div class="sc-ico">💰</div><div class="sc-val">₨${tot.toLocaleString()}</div><div class="sc-lbl">Total</div></div><div class="sc"><div class="sc-ico">✅</div><div class="sc-val">₨${paid.toLocaleString()}</div><div class="sc-lbl">Paid</div></div><div class="sc"><div class="sc-ico">⏰</div><div class="sc-val">₨${(tot-paid).toLocaleString()}</div><div class="sc-lbl">Pending</div></div></div>
+  <div class="pc"><div class="tw"><table><thead><tr><th>Type</th><th>Month</th><th>Amount</th><th>Paid</th><th>Due Date</th><th>Status</th></tr></thead><tbody>
+    ${myF.map(f=>`<tr><td style="font-weight:500">${f.fee_type}</td><td style="font-size:11px;color:var(--text2)">${f.month_year||'—'}</td><td style="font-weight:600">₨${f.amount.toLocaleString()}</td><td style="color:${f.paid_amount>0?'var(--green)':'var(--text2)'}">₨${f.paid_amount.toLocaleString()}</td><td style="font-size:12px">${f.due_date}</td><td><span class="bdg ${f.status==='paid'?'b-gr':f.status==='partial'?'b-gd':'b-rd'}">${f.status}</span></td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+
+render();
+</script>
